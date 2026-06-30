@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TicketHub Marketplace — ซื้อขายตั๋วอย่างปลอดภัย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-overlay"></div>
+  <div class="header-inner">
+    <h1 class="site-title">TicketHub <span>Marketplace</span></h1>
+    <p class="site-tagline">ซื้อขายตั๋วคอนเสิร์ต ละครเวที และการแสดงอย่างปลอดภัย — เงินของคุณถูกพักไว้ในระบบจนกว่าจะได้รับตั๋วจริง</p>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="market" type="button"><span class="tab-icon">🎟️</span>ตั๋วที่วางขาย</button>
+  <button class="tab-btn" data-tab="release" type="button"><span class="tab-icon">📤</span>ปล่อยตั๋ว</button>
+  <button class="tab-btn" data-tab="resale" type="button"><span class="tab-icon">🏪</span>ตั๋วที่ปล่อยขาย</button>
+  <button class="tab-btn" data-tab="history" type="button"><span class="tab-icon">🕘</span>ประวัติการซื้อ</button>
+</nav>
+
+<main class="container">
+
+  <!-- ===== TAB: ตั๋วที่วางขาย ===== -->
+  <section id="tab-market" class="tab-panel active">
+    <div class="panel-head">
+      <h2 class="panel-title">ตั๋วที่วางขาย</h2>
+      <p class="panel-sub">ตั๋วทางการจากผู้จัดงาน พร้อมรายละเอียดครบถ้วนเหมือนซื้อหน้างาน</p>
+    </div>
+    <div class="grid" id="marketGrid"></div>
+  </section>
+
+  <!-- ===== TAB: ปล่อยตั๋ว ===== -->
+  <section id="tab-release" class="tab-panel">
+    <div class="panel-head">
+      <h2 class="panel-title" id="releaseTitle">ปล่อยตั๋วของคุณ</h2>
+      <p class="panel-sub">ติดธุระไปงานไม่ได้? กรอกรายละเอียดให้ครบ ระบบจะแสดงตั๋วของคุณในหน้า "ตั๋วที่ปล่อยขาย" ทันที</p>
+    </div>
+
+    <form id="releaseForm" class="form-card">
+      <input type="hidden" id="editingId" value="">
+
+      <div class="form-row">
+        <label for="f_name">ชื่อกิจกรรม / การแสดง</label>
+        <input type="text" id="f_name" required placeholder="เช่น BTS World Tour Bangkok">
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="f_date">วันที่จัดงาน</label>
+          <input type="date" id="f_date" required>
+        </div>
+        <div class="form-row">
+          <label for="f_time">เวลา</label>
+          <input type="time" id="f_time" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="f_location">สถานที่</label>
+        <input type="text" id="f_location" required placeholder="เช่น อิมแพ็ค อารีนา">
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="f_price">ราคา (บาท)</label>
+          <input type="number" id="f_price" min="1" step="1" required placeholder="เช่น 3000">
+        </div>
+        <div class="form-row">
+          <label for="f_zone">โซน / ที่นั่ง</label>
+          <input type="text" id="f_zone" required placeholder="เช่น Zone A, VIP">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="f_category">ประเภท</label>
+          <select id="f_category">
+            <option value="คอนเสิร์ต">คอนเสิร์ต</option>
+            <option value="ละครเวที">ละครเวที</option>
+            <option value="การแสดง">การแสดง</option>
+            <option value="เทศกาลดนตรี">เทศกาลดนตรี</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="f_reason">เหตุผลที่ปล่อยตั๋ว (ไม่บังคับ)</label>
+          <input type="text" id="f_reason" placeholder="เช่น ติดธุระไม่สามารถไปได้">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="f_seller">ชื่อผู้ขาย</label>
+        <input type="text" id="f_seller" required placeholder="ชื่อ-นามสกุล หรือชื่อที่ใช้แสดง">
+      </div>
+
+      <div class="form-row">
+        <label for="f_phone">เบอร์โทรศัพท์ (สำหรับยืนยันตัวตน — ไม่แสดงต่อสาธารณะ)</label>
+        <input type="tel" id="f_phone" required placeholder="08X-XXX-XXXX">
+      </div>
+
+      <div class="form-row">
+        <label for="f_proof">หลักฐานตั๋ว (ภาพหน้าจอ / ไฟล์ตั๋ว)</label>
+        <input type="file" id="f_proof" accept="image/*,.pdf">
+        <span class="field-hint">ใช้สำหรับการตรวจสอบภายในเท่านั้น เพื่อยืนยันว่าตั๋วมีอยู่จริงก่อนเผยแพร่สู่สาธารณะ</span>
+      </div>
+
+      <div class="safety-box">
+        <p class="safety-title">🔒 ระบบตรวจสอบความปลอดภัย</p>
+        <p class="safety-text">เพื่อป้องกันการฉ้อโกง ระบบจะพักเงินจากผู้ซื้อไว้ในระบบ Escrow และจะโอนให้คุณก็ต่อเมื่อผู้ซื้อกดยืนยันว่าได้รับตั๋วเรียบร้อยแล้วเท่านั้น</p>
+        <label class="checkbox-row"><input type="checkbox" id="f_confirm1" required><span>ฉันยืนยันว่าเป็นเจ้าของตั๋วใบนี้จริง และข้อมูลทั้งหมดที่ระบุถูกต้องตรงกับตั๋วจริง</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="f_confirm2" required><span>ฉันยินยอมให้ระบบพักเงินไว้จนกว่าผู้ซื้อจะยืนยันการรับตั๋ว และเข้าใจว่าการแจ้งข้อมูลเท็จอาจถูกระงับการใช้งาน</span></label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="releaseSubmitBtn">ปล่อยตั๋วลงระบบ</button>
+        <button type="button" class="btn-ghost hidden" id="releaseCancelBtn">ยกเลิกการแก้ไข</button>
+      </div>
+    </form>
+
+    <div class="tips-card">
+      <p class="tips-title">⚠️ วิธีสังเกตการหลอกขายตั๋ว</p>
+      <ul>
+        <li>ราคาต่ำกว่าราคาตลาดมากเกินไปจนผิดปกติ</li>
+        <li>ผู้ขายเร่งให้โอนเงินตรงก่อนยืนยันตัวตนหรือก่อนเห็นหลักฐานตั๋ว</li>
+        <li>ปฏิเสธที่จะทำรายการผ่านระบบ Escrow ของเว็บไซต์</li>
+        <li>ไม่สามารถให้รายละเอียดที่นั่ง โซน หรือ e-ticket ที่ตรงกับงานได้</li>
+        <li>ขอให้โอนเงินเข้าชื่อบัญชีที่ไม่ตรงกับชื่อผู้ขายที่แจ้งไว้</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== TAB: ตั๋วที่ปล่อยขาย ===== -->
+  <section id="tab-resale" class="tab-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">ตั๋วที่ปล่อยขาย</h2>
+      <p class="panel-sub">ตั๋วจากผู้ใช้ที่ติดธุระไปงานไม่ได้ ทุกรายการผ่านการยืนยันตัวตนผู้ขายแล้ว</p>
+    </div>
+    <div class="grid" id="resaleGrid"></div>
+    <p class="empty-state hidden" id="resaleEmpty">ยังไม่มีตั๋วที่ปล่อยขาย</p>
+  </section>
+
+  <!-- ===== TAB: ประวัติการซื้อ ===== -->
+  <section id="tab-history" class="tab-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">ประวัติการซื้อตั๋ว</h2>
+      <p class="panel-sub">รายการจอง ยืนยัน และยกเลิกทั้งหมดของคุณ</p>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <p class="empty-state hidden" id="historyEmpty">ยังไม่มีประวัติการซื้อ</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">© 2026 TicketHub Marketplace — ซื้อขายตั๋วอย่างปลอดภัย</footer>
+
+<!-- floating reservation banner -->
+<button id="holdBanner" class="hold-banner hidden" type="button">
+  <span class="hold-banner-dot"></span>
+  <span class="hold-banner-text">มีการจองค้างอยู่ — เหลือเวลา <strong id="holdBannerTime">15:00</strong></span>
+</button>
+
+<!-- toast -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- Purchase / reservation modal -->
+<div id="purchaseModal" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" id="closeModalBtn" type="button" aria-label="ปิด">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
